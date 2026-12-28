@@ -1,39 +1,22 @@
 # Indesia: P&ID Blueprint Analyzer
 
-Prototipo de equipo para cargar, visualizar y comparar planos P&ID, desarrollado para IndesIAhack 2025 con Svelte, Vite y PDF.js.
+Prototipo de equipo para cargar, visualizar y comparar planos P&ID (Piping and Instrumentation Diagrams). Desarrollado para IndesIAhack 2025 con Svelte, Vite y PDF.js.
 
-El código incluye carga de PDF, imágenes y ZIP, extracción de etiquetas mediante reglas, comparación de documentos y una integración opcional con Gemini. El análisis heurístico es un prototipo; no se ha validado para decisiones industriales.
+## Qué hace
 
-## Ejecutar en local
+- Carga de planos en formatos PDF, imagen y ZIP.
+- Extracción de etiquetas mediante reglas heurísticas.
+- Comparación entre documentos.
+- Integración opcional con Gemini para análisis asistido.
 
-Requiere Node.js 18 o posterior.
+## Cómo funciona
 
-```sh
-npm ci
-npm run dev
-```
+El análisis principal es local en el navegador, sin necesidad de clave externa. La integración con Gemini es opcional: cada usuario introduce su propia clave en los ajustes del navegador. Si se activa, los documentos o mensajes enviados se transmiten a Google.
 
-Para generar el frontend:
+La clave del usuario se conserva en el almacenamiento de su navegador. Solo se recomienda en un equipo de confianza.
 
-```sh
-npm run build
-npm run preview
-```
+## Limitaciones
 
-Los planos de prueba se aportan desde tu equipo. No se incluyen documentos industriales en este repositorio.
-
-## Claves y datos
-
-La aplicación funciona con análisis local sin una clave compartida. Gemini es opcional: cada usuario introduce su propia clave en los ajustes del navegador. Si activa esa integración, los documentos o mensajes enviados al servicio se transmiten a Google.
-
-No se incluye ninguna clave ni se acepta una clave de Gemini mediante variables de compilación. Las variables `VITE_*` son públicas en un frontend; no deben contener secretos. `.env.example` contiene únicamente opciones de interfaz. Los archivos `.env`, dependencias y resultados de compilación están excluidos de Git.
-
-La clave introducida por el usuario se conserva en el almacenamiento de su navegador. Usa esta modalidad solo en un equipo de confianza y bórrala desde el navegador cuando dejes de utilizarla.
-
-## Comprobación de la frontera de credenciales
-
-```sh
-npm run test:security
-```
-
-Estas pruebas comprueban que una clave de compilación se ignora y que sigue funcionando la configuración por usuario. No realizan peticiones a Gemini.
+- El análisis heurístico es un prototipo. No se ha validado para decisiones industriales.
+- No se incluyen documentos industriales ni claves en el repositorio.
+- Los planos de prueba se aportan desde el equipo del usuario.
